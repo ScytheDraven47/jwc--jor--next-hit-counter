@@ -1,6 +1,5 @@
-import { readFile, writeFile } from '../helpers/file-helpers'
-
-const DATABASE_PATH = '/src/database.json'
+import CensoredButton from './CensoredButton'
+import HitCounter from './HitCounter'
 
 /*
 `readFile` takes 1 argument:
@@ -19,17 +18,16 @@ writeFile(
 */
 
 function Home() {
-	const fileData = JSON.parse(readFile(DATABASE_PATH))
-	let hits = fileData?.hits || 0
-
-	hits += 1
-
-	writeFile(DATABASE_PATH, JSON.stringify({ ...fileData, hits }))
-
 	return (
 		<main>
 			<h1>Welcome!</h1>
-			<p>You are visitor number {hits}.</p>
+			<p>
+				You are visitor number{' '}
+				<CensoredButton>
+					<HitCounter />
+				</CensoredButton>
+				.
+			</p>
 		</main>
 	)
 }
